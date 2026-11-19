@@ -1,0 +1,182 @@
+[
+{
+ "model": "auth.user",
+ "pk": 1,
+ "fields": {
+  "password": "pbkdf2_sha256$1500000$1hhIoKyKZ0HEnuX6ZEYme1$GG+MvysuiWNK4iD478Sb9UWSLLsYA9gpHovW2WYmEHw=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "avni",
+  "first_name": "Avni Bhambani",
+  "last_name": "",
+  "email": "avni@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-11-17T05:30:54.197Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "pk": 2,
+ "fields": {
+  "password": "pbkdf2_sha256$1500000$OKRN9f5oRiLVEysubhbxTF$MQmbRY7+3301noJsCTS7tUyoCFGB7tRJV3I/UnhypgY=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "octo-labs",
+  "first_name": "Octo Labs",
+  "last_name": "",
+  "email": "octo-labs@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-11-17T05:30:54.407Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "pk": 3,
+ "fields": {
+  "password": "pbkdf2_sha256$1500000$Vn35ZWB90GQmonKT2oxJpx$t7fxKrIEYDUlfP2FSS5jsjoMwpCs4RbPGuqTelZ8nuo=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "pixelforge",
+  "first_name": "Pixel Forge",
+  "last_name": "",
+  "email": "pixelforge@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-11-17T05:30:54.614Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 1,
+ "fields": {
+  "owner": 1,
+  "name": "portfolio-site",
+  "description": "Personal developer portfolio built with Django and plain CSS.",
+  "language": "Python",
+  "stars": 128,
+  "forks": 22,
+  "readme": "Welcome to portfolio-site.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.406Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 2,
+ "fields": {
+  "owner": 1,
+  "name": "task-tracker",
+  "description": "A small task tracker with a REST API.",
+  "language": "Python",
+  "stars": 342,
+  "forks": 61,
+  "readme": "Welcome to task-tracker.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.406Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 3,
+ "fields": {
+  "owner": 1,
+  "name": "weather-cli",
+  "description": "Command line weather forecasts written in Go.",
+  "language": "Go",
+  "stars": 89,
+  "forks": 14,
+  "readme": "Welcome to weather-cli.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.406Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 4,
+ "fields": {
+  "owner": 1,
+  "name": "css-playground",
+  "description": "Experiments with grid and flexbox.",
+  "language": "CSS",
+  "stars": 23,
+  "forks": 3,
+  "readme": "Welcome to css-playground.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.407Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 5,
+ "fields": {
+  "owner": 2,
+  "name": "linter-kit",
+  "description": "Pluggable linting toolkit for JavaScript projects.",
+  "language": "JavaScript",
+  "stars": 4210,
+  "forks": 380,
+  "readme": "Welcome to linter-kit.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.612Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 6,
+ "fields": {
+  "owner": 2,
+  "name": "docs-engine",
+  "description": "Static documentation generator powered by Markdown.",
+  "language": "JavaScript",
+  "stars": 1560,
+  "forks": 142,
+  "readme": "Welcome to docs-engine.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.613Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 7,
+ "fields": {
+  "owner": 2,
+  "name": "jvm-profiler",
+  "description": "Lightweight sampling profiler for the JVM.",
+  "language": "Java",
+  "stars": 740,
+  "forks": 55,
+  "readme": "Welcome to jvm-profiler.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.613Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 8,
+ "fields": {
+  "owner": 3,
+  "name": "ui-components",
+  "description": "Accessible, unstyled UI components for the web.",
+  "language": "JavaScript",
+  "stars": 6930,
+  "forks": 701,
+  "readme": "Welcome to ui-components.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.820Z"
+ }
+},
+{
+ "model": "website.repository",
+ "pk": 9,
+ "fields": {
+  "owner": 3,
+  "name": "icon-set",
+  "description": "A set of 500 hand-drawn SVG icons.",
+  "language": "HTML",
+  "stars": 3120,
+  "forks": 260,
+  "readme": "Welcome to icon-set.\n\nClone the repository and follow the steps to get started.",
+  "updated_at": "2026-11-17T05:30:54.820Z"
+ }
+}
+]

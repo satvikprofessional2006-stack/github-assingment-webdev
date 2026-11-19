@@ -1,0 +1,370 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/home.css' %}">{% endblock %}
+{% block content %}
+<div class="frame">
+
+  <!-- hero -->
+  <section class="hero">
+    <a class="pill" href="{% url 'about' %}"><img class="pill-ducky"
+        src="{% static 'website/images/ducky-shadows.png' %}" alt="" width="28" height="18">GitClone Universe &rsquo;26
+      Recap <span class="pill-arrow">&rsaquo;</span></a>
+    <h1>Software still starts<br>with you</h1>
+    <div class="hero-actions">
+      <form class="email-box" action="{% url 'signup' %}" method="get">
+        <input type="email" name="email" placeholder="Enter your email" aria-label="Email address">
+        <button class="btn btn-green" type="submit">Sign up for GitClone</button>
+      </form>
+      <a class="btn btn-gray btn-lg" href="{% url 'repo_list' %}">Explore repositories</a>
+    </div>
+    <div class="mascot-peek" aria-hidden="true">
+      <div class="mascot-ears"><span></span><span></span></div>
+      <div class="mascot-face"><i class="eye"></i><i class="eye"></i></div>
+    </div>
+  </section>
+</div>
+
+<div class="rainbow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- product walkthrough video -->
+<section class="showcase">
+  <div class="showcase-grid">
+    <div class="showcase-corners" aria-hidden="true">
+      <span class="corner-pixel"></span>
+      <span class="corner-pixel"></span>
+    </div>
+    <div class="video-window">
+      <span id="hero-video-desc" hidden>Copilot ships the completed work.</span>
+      <video id="hero-video" class="hero-video" src="{% static 'website/images/hero-light.mp4' %}"
+        aria-describedby="hero-video-desc" autoplay loop muted playsinline preload="metadata"></video>
+    </div>
+  </div>
+  <div class="walkthrough-tabs" aria-hidden="true">
+    <button type="button" class="wt-tab" data-time="0">Review changes</button>
+    <button type="button" class="wt-tab" data-time="4">Direct the fix</button>
+    <button type="button" class="wt-tab" data-time="8">Check the results</button>
+    <button type="button" class="wt-tab" data-time="12">Approve and merge</button>
+    <button type="button" class="wt-tab active" data-time="16">See it shipped</button>
+    <button type="button" class="replay-btn" id="replay-video" aria-label="Replay walkthrough">&#8635;</button>
+  </div>
+</section>
+
+<div class="frame">
+  <!-- activity strip -->
+  <section class="activity">
+    <div class="activity-count"><strong>{{ repo_count }}+</strong><span>repositories on GitClone</span></div>
+    {% for repo in latest %}
+    <a class="activity-item" href="{% url 'repo_detail' repo.id %}">
+      <span>repo updated by {{ repo.owner.username }}</span>
+      <strong>{{ repo.owner.username }}/{{ repo.name }} &middot; {{ repo.updated_at|date:"M j" }}</strong>
+    </a>
+    {% endfor %}
+  </section>
+
+  <!-- platform -->
+  <h2 class="band-title">GitClone Platform</h2>
+  <section class="cells two">
+    <div class="cell">
+      <div class="feature-visual accent-green">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-platform-1-light.webp' %}"
+            alt="A pull request with a merge stack" loading="lazy">
+        </div>
+      </div>
+      <h3><span class="mini-mark"></span> GitClone</h3>
+      <p class="cell-desc">Repository hosting, code review, and collaboration</p>
+      <div class="cell-btns">
+        <a class="btn btn-green" href="{% url 'repo_list' %}">Learn more</a>
+        <a class="btn btn-gray" href="{% url 'about' %}">See plans and pricing</a>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="feature-visual accent-blue">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-platform-2-light.webp' %}"
+            alt="GitClone Copilot working with repository context" loading="lazy">
+        </div>
+      </div>
+      <h3><span class="mini-mark"></span> Copilot</h3>
+      <p class="cell-desc">AI coding agent for tasks, projects, and automated work</p>
+      <div class="cell-btns">
+        <a class="btn btn-green"
+          href="{% if user.is_authenticated %}{% url 'profile' user.username %}{% else %}{% url 'login' %}{% endif %}">Learn
+          more</a>
+        <a class="btn btn-gray" href="{% url 'about' %}">See plans and pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="rainbow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- more ways -->
+  <h2 class="band-title">More ways to use GitClone</h2>
+  <section class="cells two left-cells">
+    <div class="cell">
+      <div class="feature-visual accent-green">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-ways-1-light.webp' %}"
+            alt="A successful GitClone Actions workflow" loading="lazy">
+        </div>
+      </div>
+      <div class="cell-body">
+        <h3>Actions</h3>
+        <p class="cell-desc">CI/CD and automation</p>
+        <a class="btn btn-gray btn-sm-pill" href="{% url 'repo_create' %}">Explore Actions</a>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="feature-visual accent-blue">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-ways-2-light.webp' %}"
+            alt="A code quality autofix suggestion" loading="lazy">
+        </div>
+      </div>
+      <div class="cell-body">
+        <h3>Code Quality</h3>
+        <p class="cell-desc">Quality analysis, fixes, and enforcement</p>
+        <a class="btn btn-gray btn-sm-pill" href="{% url 'repo_list' %}">Explore Code Quality</a>
+      </div>
+    </div>
+  </section>
+  <section class="cells three">
+    <div class="cell">
+      <div class="feature-visual accent-pink">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-ways-3-light.webp' %}"
+            alt="A code injection security alert" loading="lazy">
+        </div>
+      </div>
+      <div class="cell-body">
+        <h3>Code Security</h3>
+        <p class="cell-desc">Vulnerability detection and response</p>
+        <a class="btn btn-gray btn-sm-pill" href="{% url 'signup' %}">Explore Code Security</a>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="feature-visual accent-orange">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-ways-4-light.webp' %}"
+            alt="A leaked password security alert" loading="lazy">
+        </div>
+      </div>
+      <div class="cell-body">
+        <h3>Secret Protection</h3>
+        <p class="cell-desc">Secret scanning and leak prevention</p>
+        <a class="btn btn-gray btn-sm-pill"
+          href="{% if user.is_authenticated %}{% url 'profile' user.username %}{% else %}{% url 'login' %}{% endif %}">Explore
+          Secret Protection</a>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="feature-visual accent-indigo">
+        <div class="feature-surface">
+          <img class="feature-img" src="{% static 'website/images/features-ways-5-light.webp' %}"
+            alt="A GitClone Codespaces environment selector" loading="lazy">
+        </div>
+      </div>
+      <div class="cell-body">
+        <h3>Codespaces</h3>
+        <p class="cell-desc">Cloud development environments</p>
+        <a class="btn btn-gray btn-sm-pill" href="{% url 'repo_list' %}">Explore Codespaces</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mona-divider" aria-hidden="true">
+    <div class="mona-grid">
+      <!-- Row 1 -->
+      <span style="grid-column:5;grid-row:1" class="mc-s1"></span>
+      <span style="grid-column:14;grid-row:1" class="mc-s1"></span>
+      <span style="grid-column:18;grid-row:1" class="mc-g1"></span>
+      <span style="grid-column:21;grid-row:1" class="mc-s2"></span>
+      <!-- Row 2 -->
+      <span style="grid-column:2;grid-row:2" class="mc-s2"></span>
+      <span style="grid-column:7;grid-row:2" class="mc-s2"></span>
+      <span style="grid-column:8;grid-row:2" class="mc-s2"></span>
+      <span style="grid-column:13;grid-row:2" class="mc-s1"></span>
+      <span style="grid-column:15;grid-row:2" class="mc-s2"></span>
+      <span style="grid-column:17;grid-row:2" class="mc-purple"></span>
+      <span style="grid-column:19;grid-row:2" class="mc-g2"></span>
+      <span style="grid-column:21;grid-row:2" class="mc-s1"></span>
+      <span style="grid-column:22;grid-row:2" class="mc-s1"></span>
+      <!-- Row 3 -->
+      <span style="grid-column:6;grid-row:3" class="mc-s1"></span>
+      <span style="grid-column:10;grid-row:3" class="mc-s1"></span>
+      <span style="grid-column:13;grid-row:3" class="mc-s1"></span>
+      <span style="grid-column:16;grid-row:3" class="mc-purple"></span>
+      <span style="grid-column:19;grid-row:3" class="mc-grad"></span>
+      <span style="grid-column:20;grid-row:3" class="mc-s1"></span>
+      <span style="grid-column:23;grid-row:3" class="mc-s2"></span>
+      <!-- Row 4 -->
+      <span style="grid-column:5;grid-row:4" class="mc-s1"></span>
+      <span style="grid-column:6;grid-row:4" class="mc-s2"></span>
+      <span style="grid-column:11;grid-row:4" class="mc-s2"></span>
+      <span style="grid-column:15;grid-row:4" class="mc-s1"></span>
+      <span style="grid-column:17;grid-row:4" class="mc-pink"></span>
+      <span style="grid-column:18;grid-row:4" class="mc-purple"></span>
+      <span style="grid-column:19;grid-row:4" class="mc-blue"></span>
+      <span style="grid-column:21;grid-row:4" class="mc-s1"></span>
+      <span style="grid-column:23;grid-row:4" class="mc-g2"></span>
+      <span style="grid-column:24;grid-row:4" class="mc-s2"></span>
+      <!-- Row 5 -->
+      <span style="grid-column:1;grid-row:5" class="mc-s1"></span>
+      <span style="grid-column:4;grid-row:5" class="mc-s2"></span>
+      <span style="grid-column:9;grid-row:5" class="mc-s1"></span>
+      <span style="grid-column:11;grid-row:5" class="mc-s2"></span>
+      <span style="grid-column:14;grid-row:5" class="mc-s1"></span>
+      <span style="grid-column:17;grid-row:5" class="mc-grad"></span>
+      <span style="grid-column:18;grid-row:5" class="mc-blue"></span>
+      <span style="grid-column:22;grid-row:5" class="mc-purple"></span>
+      <span style="grid-column:24;grid-row:5" class="mc-g2"></span>
+      <!-- Row 6 -->
+      <span style="grid-column:3;grid-row:6" class="mc-s2"></span>
+      <span style="grid-column:13;grid-row:6" class="mc-s2"></span>
+      <span style="grid-column:16;grid-row:6" class="mc-g2"></span>
+      <span style="grid-column:17;grid-row:6" class="mc-g1"></span>
+      <span style="grid-column:19;grid-row:6" class="mc-g2"></span>
+      <span style="grid-column:23;grid-row:6" class="mc-purple"></span>
+      <!-- Row 7 -->
+      <span style="grid-column:2;grid-row:7" class="mc-s2"></span>
+      <span style="grid-column:7;grid-row:7" class="mc-s1"></span>
+      <span style="grid-column:9;grid-row:7" class="mc-s2"></span>
+      <span style="grid-column:11;grid-row:7" class="mc-s1"></span>
+      <span style="grid-column:13;grid-row:7" class="mc-s1"></span>
+      <span style="grid-column:14;grid-row:7" class="mc-s2"></span>
+      <span style="grid-column:16;grid-row:7" class="mc-s2"></span>
+      <span style="grid-column:17;grid-row:7" class="mc-blue"></span>
+      <span style="grid-column:20;grid-row:7" class="mc-blue"></span>
+      <span style="grid-column:22;grid-row:7" class="mc-blue"></span>
+      <span style="grid-column:24;grid-row:7" class="mc-blue"></span>
+      <!-- Row 8 -->
+      <span style="grid-column:2;grid-row:8" class="mc-s2"></span>
+      <span style="grid-column:8;grid-row:8" class="mc-s2"></span>
+      <span style="grid-column:14;grid-row:8" class="mc-s2"></span>
+      <span style="grid-column:15;grid-row:8" class="mc-g1"></span>
+      <span style="grid-column:21;grid-row:8" class="mc-blue"></span>
+    </div>
+    <div class="mona-peeker">
+      <div class="mascot-ears"><span></span><span></span></div>
+      <div class="mascot-face"><i class="eye"></i><i class="eye"></i></div>
+    </div>
+  </div>
+
+  <!-- tagline + quote + stats -->
+  <section class="build-on">
+    <h2>Whatever you&rsquo;re building, you can build it on GitClone</h2>
+    <a class="btn btn-gray" href="{% url 'repo_create' %}">Start Enterprise free trial</a>
+  </section>
+  <section class="quote-row">
+    <div class="quote">
+      <div>
+        <span class="quote-mark">&ldquo;</span>
+        <p id="quote-text">GitClone is one of the de facto tools that engineers want to use, and because of that, we
+          don't have long, expensive onboarding periods or productivity gaps.</p>
+        <div class="quote-by">
+          <span class="mini-avatar" id="quote-avatar">R</span>
+          <div><strong id="quote-author">Rob Witoff</strong><br><span class="muted" id="quote-role">CTO, Coinbase</span>
+          </div>
+        </div>
+      </div>
+      <div class="quote-pager">
+        <button type="button" class="pager-arrow" id="quote-prev" aria-label="Previous quote">&lsaquo;</button>
+        <span class="pager-dots" id="quote-dots"><i class="active"></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="pager-arrow" id="quote-next" aria-label="Next quote">&rsaquo;</button>
+      </div>
+    </div>
+    <div class="quote-stats">
+      <div><strong>800M</strong><span>public and open source repositories</span></div>
+      <div><strong>90%</strong><span>of the Fortune 100 uses GitClone</span></div>
+    </div>
+  </section>
+
+  <!-- logo strip -->
+  <section class="logo-strip" aria-hidden="true">
+    <span class="brand-postmates">&#10023; Postmates</span>
+    <span class="brand-ml">mercado<br>libre</span>
+    <span class="brand-duo">duolingo</span>
+    <span class="brand-fedex">Fed<em class="ex">Ex</em></span>
+    <span class="brand-aa">American Airlines</span>
+    <span class="pause-pill">&#10074;&#10074;</span>
+  </section>
+
+  <div class="rainbow-duck-wrap" aria-hidden="true">
+    <div class="rainbow eight">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <img class="rubber-duck-img" src="{% static 'website/images/ducky.webp' %}" alt="" width="34" height="32">
+  </div>
+
+  <!-- customer stories -->
+  <section class="cells three stories">
+    <a class="story-cell" href="{% url 'about' %}">
+      <span class="story-brand figma">Figma</span>
+      <h3>Figma streamlines development and strengthens security</h3>
+      <span class="story-foot">
+        <span class="story-arrow">&rsaquo;</span>
+        <span class="story-pill">Read customer story &rarr;</span>
+      </span>
+    </a>
+    <a class="story-cell" href="{% url 'about' %}">
+      <span class="story-brand"><span class="mb-star">&#9400;</span> Mercedes-Benz</span>
+      <h3>Mercedes-Benz standardizes source code and automates onboarding</h3>
+      <span class="story-foot">
+        <span class="story-arrow">&rsaquo;</span>
+        <span class="story-pill">Read customer story &rarr;</span>
+      </span>
+    </a>
+    <a class="story-cell" href="{% url 'about' %}">
+      <span class="story-brand"><span class="ml-oval">&#9901;</span> mercado libre</span>
+      <h3>Mercado Libre cuts coding time by 50% with GitClone</h3>
+      <span class="story-foot">
+        <span class="story-arrow">&rsaquo;</span>
+        <span class="story-pill">Read customer story &rarr;</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- peeking mascot + featured repos 6x4 checkerboard grid (rendered via Django template loop) -->
+  <div class="featured-header">
+    <div class="mascot-peek small" aria-hidden="true">
+      <div class="mascot-ears"><span></span><span></span></div>
+      <div class="mascot-face"><i class="eye"></i><i class="eye"></i></div>
+    </div>
+  </div>
+  <section class="repo-checker" id="trending">
+    {% for cell in grid_cells %}
+      {% if cell.is_repo %}
+        <a class="checker-cell repo-tile theme-{{ cell.theme }}" href="{% url 'repo_detail' cell.repo.id %}">
+          <div>
+            <strong>{{ cell.repo.owner.username }} / {{ cell.repo.name }}</strong>
+            <span class="d">{{ cell.repo.description|default:"Repository hosted on GitClone." }}</span>
+          </div>
+          <span class="s">{{ cell.repo.stars }} new stars this week</span>
+        </a>
+      {% else %}
+        <div class="checker-cell {{ cell.css_class }}" aria-hidden="true"></div>
+      {% endif %}
+    {% endfor %}
+  </section>
+
+  <!-- two-column split CTA ("BUILT WITH GITCLONE") -->
+  <section class="cta-split">
+    <div class="cta-left">
+      <p class="cta-kicker">BUILT WITH GITCLONE <span class="kicker-box"></span></p>
+      <h2>Join the world&rsquo;s<br>largest developer community</h2>
+    </div>
+    <div class="cta-right">
+      <p>Every project adds something new to the community. Explore what developers are building across GitClone, then
+        create an account and contribute your own.</p>
+      <form class="email-box full" action="{% url 'signup' %}" method="get">
+        <input type="email" name="email" placeholder="Enter your email" aria-label="Email address">
+        <button class="btn btn-green" type="submit">Sign up for GitClone</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="green-rule" aria-hidden="true"></div>
+{% endblock %}

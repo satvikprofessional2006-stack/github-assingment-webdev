@@ -1,0 +1,16 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Sign in to GitClone · GitClone{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <h1>Sign in to GitClone</h1>
+  <form method="post" class="box auth-box" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+  </form>
+  <p class="box auth-alt">New to GitClone? <a href="{% url 'signup' %}">Create an account</a></p>
+  <p class="auth-back"><a href="{% url 'home' %}">&larr; Back to home</a></p>
+</div>
+{% endblock %}

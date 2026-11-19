@@ -1,0 +1,32 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Repositories · GitClone{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/repo_list.css' %}">{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="page-head">
+    <h1>Repositories</h1>
+    <p class="muted">{{ repos|length }} result{{ repos|length|pluralize }}</p>
+  </div>
+  <form class="filter-bar" method="get" action="{% url 'repo_list' %}">
+    <input type="search" name="q" value="{{ query }}" placeholder="Find a repository..." aria-label="Find a repository">
+    <select name="language" aria-label="Language">
+      <option value="">All languages</option>
+      <option value="Python" {% if language == 'Python' %}selected{% endif %}>Python</option>
+      <option value="JavaScript" {% if language == 'JavaScript' %}selected{% endif %}>JavaScript</option>
+      <option value="HTML" {% if language == 'HTML' %}selected{% endif %}>HTML</option>
+      <option value="CSS" {% if language == 'CSS' %}selected{% endif %}>CSS</option>
+      <option value="Java" {% if language == 'Java' %}selected{% endif %}>Java</option>
+      <option value="Go" {% if language == 'Go' %}selected{% endif %}>Go</option>
+    </select>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div class="repo-list box-list">
+    {% for repo in repos %}
+      {% include "website/_repo_card.html" %}
+    {% empty %}
+      <div class="blankslate"><h3>No repositories match your search.</h3><p><a href="{% url 'repo_list' %}">Clear filters</a></p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

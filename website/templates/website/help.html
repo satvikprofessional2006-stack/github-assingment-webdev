@@ -1,0 +1,15 @@
+{% extends "website/base.html" %}
+{% block title %}Help · GitClone{% endblock %}
+{% block content %}
+<div class="container narrow section">
+  <h1>Help</h1>
+  <div class="markdown">
+    <h2>How do I create an account?</h2>
+    <p>Use the <a href="{% url 'signup' %}">Sign up</a> page. Enter your name, a username, your email and a password.</p>
+    <h2>How do I find a repository?</h2>
+    <p>Go to <a href="{% url 'repo_list' %}">Repositories</a> and search by name or filter by language.</p>
+    <h2>Still stuck?</h2>
+    <p>Send us a note from the <a href="{% url 'contact' %}">contact page</a>.</p>
+  </div>
+</div>
+{% endblock %}

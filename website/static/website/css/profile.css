@@ -1,0 +1,161 @@
+/* profile.css — Developer Portfolio Page */
+.profile-subnav {
+  background: var(--canvas);
+  border-bottom: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.profile-subnav .container {
+  padding-left: 360px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 32px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.profile-side {
+  margin-top: -40px;
+}
+
+.avatar {
+  width: 100%;
+  max-width: 296px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 110px;
+  font-weight: 600;
+  color: #fff;
+  background: #1f2328;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--canvas);
+}
+
+.p-name {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 16px 0 0;
+}
+
+.p-user {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 24px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.p-bio {
+  font-size: 15px;
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+
+.p-action-btn {
+  margin-bottom: 16px;
+}
+
+.p-social {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.p-social strong {
+  color: var(--fg);
+}
+
+.p-details {
+  list-style: none;
+  padding: 16px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.p-details li {
+  margin-bottom: 8px;
+}
+
+.profile-readme {
+  margin-bottom: 24px;
+}
+
+.file-box-head {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.sub-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 24px 0 10px;
+}
+
+.sub-head {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.sub-link {
+  font-size: 13px;
+}
+
+.pinned-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pinned-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pinned-top h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 118px;
+}
+
+@media (max-width: 1012px) {
+  .profile-subnav .container {
+    padding-left: 32px;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-side {
+    margin-top: 0;
+  }
+
+  .avatar {
+    max-width: 140px;
+    font-size: 56px;
+  }
+}

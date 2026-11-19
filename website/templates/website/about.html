@@ -1,0 +1,20 @@
+{% extends "website/base.html" %}
+{% block title %}About · GitClone{% endblock %}
+{% block content %}
+<div class="container narrow section">
+  <h1>About GitClone</h1>
+  <div class="markdown">
+    <p>GitClone is a Django mini project that recreates the layout and feel of a popular code hosting platform: a landing page, a repository browser, repository detail pages and developer portfolio profiles.</p>
+    <h2>What you can do</h2>
+    <ul>
+      <li>Browse and search repositories by name, topic and language</li>
+      <li>Open a repository to see its files and README</li>
+      <li>Visit developer profiles with a stars chart</li>
+      <li>Create an account and sign in</li>
+    </ul>
+    <h2>Built with</h2>
+    <p>Django, SQLite, HTML, CSS, JavaScript and Chart.js. This is an educational project and is not affiliated with or endorsed by GitHub.</p>
+  </div>
+  <p><a class="btn btn-primary" href="{% url 'repo_list' %}">Browse repositories</a> <a class="btn" href="{% url 'contact' %}">Contact us</a></p>
+</div>
+{% endblock %}

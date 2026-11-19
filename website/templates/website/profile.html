@@ -1,0 +1,106 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}{{ owner.username }} ({{ owner.first_name|default:owner.username }}) · GitClone{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'website/css/profile.css' %}">{% endblock %}
+{% block content %}
+<div class="profile-subnav">
+  <div class="container">
+    <nav class="tabs" aria-label="User profile">
+      <a class="selected" href="{% url 'profile' owner.username %}">Overview</a>
+      <a href="#user-repos">Repositories <span class="counter">{{ repos|length }}</span></a>
+      <a href="{% url 'repo_list' %}">Explore all</a>
+    </nav>
+  </div>
+</div>
+
+<div class="container profile-layout">
+  <aside class="profile-side">
+    <div class="avatar" aria-hidden="true">{{ owner.username|slice:":1"|upper }}</div>
+    <h1 class="p-name">{{ owner.first_name|default:owner.username }}</h1>
+    <p class="p-user">{{ owner.username }}</p>
+    <p class="p-bio">Full-stack developer building web applications and open source repositories on GitClone.</p>
+
+    {% if user == owner %}
+      <a class="btn btn-block p-action-btn" href="{% url 'repo_create' %}">New repository</a>
+    {% else %}
+      <a class="btn btn-block p-action-btn" href="{% url 'repo_list' %}">Browse repositories</a>
+    {% endif %}
+
+    <p class="p-social">
+      <strong>{{ repos|length }}</strong> repositories
+      &middot;
+      <strong>{{ total_stars }}</strong> stars earned
+    </p>
+
+    <ul class="p-details">
+      <li>&#127970; @open-source</li>
+      <li>&#128205; India</li>
+      <li>&#128197; Joined {{ owner.date_joined|date:"F Y" }}</li>
+    </ul>
+  </aside>
+
+  <div class="profile-main">
+    <div class="box readme-box profile-readme">
+      <div class="file-box-head">
+        <span class="muted">{{ owner.username }} / <strong>README.md</strong></span>
+      </div>
+      <div class="markdown">
+        <h2>Hi there, I'm {{ owner.first_name|default:owner.username }} &#128075;</h2>
+        <p>Welcome to my developer portfolio on GitClone. Here you can browse my pinned projects and public repositories.</p>
+        <ul>
+          <li>&#128187; Working with Python, Django, HTML, and CSS</li>
+          <li>&#127793; Building clean, responsive web applications</li>
+          <li>&#129309; Open to collaborating on open source projects</li>
+        </ul>
+      </div>
+    </div>
+
+    {% if popular %}
+    <div class="sub-head-row">
+      <h2 class="sub-head">Popular repositories</h2>
+      {% if user == owner %}
+        <a class="sub-link" href="{% url 'repo_create' %}">+ New repository</a>
+      {% endif %}
+    </div>
+    <div class="card-grid two">
+      {% for repo in popular %}
+      <article class="box repo-card">
+        <div class="pinned-top">
+          <h3><a href="{% url 'repo_detail' repo.id %}">{{ repo.name }}</a></h3>
+          <div class="pinned-badges">
+            {% if user == owner %}
+              <a class="btn btn-sm" href="{% url 'repo_update' repo.id %}">Edit</a>
+              <a class="btn btn-sm btn-danger" href="{% url 'repo_delete' repo.id %}">Delete</a>
+            {% endif %}
+            <span class="label">Public</span>
+          </div>
+        </div>
+        <p class="repo-desc">{{ repo.description|default:"No description provided." }}</p>
+        <p class="repo-meta">
+          <span class="meta-item"><span class="lang-dot lang-{{ repo.language }}"></span>{{ repo.language }}</span>
+          <span class="meta-item">&#9733; {{ repo.stars }}</span>
+          <span class="meta-item">Forks {{ repo.forks }}</span>
+        </p>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="sub-head-row" id="user-repos">
+      <h2 class="sub-head">All repositories ({{ repos|length }})</h2>
+    </div>
+    <div class="repo-list box-list">
+      {% for repo in repos %}
+        {% include "website/_repo_card.html" %}
+      {% empty %}
+        <div class="blankslate">
+          <h3>{{ owner.username }} doesn't have any public repositories yet.</h3>
+          {% if user == owner %}
+            <p><a class="btn btn-green" href="{% url 'repo_create' %}">Create your first repository</a></p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

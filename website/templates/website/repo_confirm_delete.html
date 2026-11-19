@@ -1,0 +1,13 @@
+{% extends "website/base.html" %}
+{% block title %}Delete {{ repo.name }} · GitClone{% endblock %}
+{% block content %}
+<div class="container narrow section">
+  <h1>Delete {{ repo.name }}?</h1>
+  <p>This will permanently delete the repository <strong>{{ repo }}</strong>.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Yes, delete it</button>
+    <a class="btn" href="{% url 'repo_detail' repo.id %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

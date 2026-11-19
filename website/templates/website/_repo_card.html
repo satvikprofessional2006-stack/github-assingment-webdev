@@ -1,0 +1,18 @@
+<article class="repo-item">
+  <div class="repo-item-head">
+    <h3><a href="{% url 'repo_detail' repo.id %}">{{ repo.owner.username }} / <strong>{{ repo.name }}</strong></a> <span class="label">Public</span></h3>
+    {% if user == repo.owner %}
+      <div class="repo-item-actions">
+        <a class="btn btn-sm" href="{% url 'repo_update' repo.id %}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'repo_delete' repo.id %}">Delete</a>
+      </div>
+    {% endif %}
+  </div>
+  {% if repo.description %}<p class="repo-desc">{{ repo.description }}</p>{% endif %}
+  <p class="repo-meta">
+    <span class="meta-item"><span class="lang-dot lang-{{ repo.language }}"></span>{{ repo.language }}</span>
+    <span class="meta-item">&#9733; {{ repo.stars }}</span>
+    <span class="meta-item">Forks {{ repo.forks }}</span>
+    <span class="meta-item">Updated {{ repo.updated_at|date:"M j, Y" }}</span>
+  </p>
+</article>
