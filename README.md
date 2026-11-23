@@ -35,8 +35,8 @@ python3 manage.py runserver
 4. Open `http://127.0.0.1:8000/` in the browser.
 
 ## Demo Login Details
-- **Username:** `avni` (or `octo-labs`, `pixelforge`)
-- **Password:** `avni12345`
+- **Usernames:** `avni`, `satvik`, `sanjhal`, `vani`, `abhishek`
+- **Password:** `pass12345`
 
 ## Running Tests
 ```bash

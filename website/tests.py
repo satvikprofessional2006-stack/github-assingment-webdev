@@ -10,7 +10,7 @@ class WebsiteTests(TestCase):
         self.user = User.objects.create_user(
             username='avni',
             email='avni@example.com',
-            password='avni12345',
+            password='pass12345',
             first_name='Avni',
         )
         Repository.objects.create(
@@ -60,7 +60,7 @@ class WebsiteTests(TestCase):
     def test_login_and_logout(self):
         login_response = self.client.post(reverse('login'), {
             'username': 'avni',
-            'password': 'avni12345',
+            'password': 'pass12345',
         })
         self.assertEqual(login_response.status_code, 302)
 
