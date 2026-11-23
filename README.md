@@ -36,7 +36,7 @@ python3 manage.py runserver
 
 ## Demo Login Details
 - **Username:** `avni` (or `octo-labs`, `pixelforge`)
-- **Password:** `demo12345`
+- **Password:** `avni12345`
 
 ## Running Tests
 ```bash
