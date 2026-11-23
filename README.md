@@ -1,43 +1,44 @@
-# GitClone: Developer Portfolio & Repository UI (Django)
+# GitHub Clone - Django Web Development Assignment
 
-## Overview
-GitClone is a Django web application that recreates the GitHub user interface, including the landing page, developer profile page, repository listing with search and filters, user authentication, and Django Admin management.
+This is my web development project built using Python and Django. I recreated the GitHub user interface, including the landing page, user profile page, repositories list page, and login/signup pages.
 
-## Technologies Used
-- **Backend:** Python, Django
-- **Database:** SQLite (`db.sqlite3`)
-- **Frontend:** HTML5 (Django Templates), CSS3
+## Tech Stack
+- Python and Django
+- SQLite3 (default Django database)
+- HTML and CSS
 
-## Main Features
-- **Home Page (`/`):** Landing page displaying recent repository updates and featured repositories from the database.
-- **Developer Profile (`/user/<username>/`):** Shows the user's profile sidebar, popular repositories, contribution grid, and recent activity.
-- **Repositories Page (`/repositories/`):** Lists repositories with search by name (`q`), filter by programming language (`language`), and sorting (`updated`, `name`, `stars`).
-- **Authentication (`/signup/`, `/login/`, `/logout/`):** User registration using `SignUpForm` (with duplicate-email validation), login using Django's `AuthenticationForm`, and logout.
-- **Admin Panel (`/admin/`):** Customized Django Admin interface to add, edit, filter, and delete `Repository` records.
+## Pages Included
+1. **Home Page (`/`)** - Main landing page showing recent repository activity and featured repositories.
+2. **Profile Page (`/user/<username>/`)** - Shows the user profile, popular repositories, contribution graph, and activity section.
+3. **Repositories Page (`/repositories/`)** - Displays the repositories list where we can search by name, filter by language, and sort by name or stars.
+4. **Login Page (`/login/`)** - Allows existing users to sign in.
+5. **Sign Up Page (`/signup/`)** - Form to create a new account and redirect to the user profile.
+6. **Admin Panel (`/admin/`)** - Django admin panel used to add, edit, or delete repositories in the database.
 
-## Project Structure
-- `github_clone/` — Main Django project configuration (`settings.py`, `urls.py`).
-- `website/models.py` — `Repository` model linked to Django's built-in `User` model.
-- `website/views.py` — View functions for the 5 pages and logout action.
-- `website/forms.py` — `SignUpForm` extending `UserCreationForm`.
-- `website/admin.py` — Admin configuration for `Repository`.
-- `website/templates/website/` — `base.html` and the 5 page templates (`home.html`, `profile.html`, `repo_list.html`, `login.html`, `signup.html`).
-- `website/static/website/` — CSS files (`style.css`, `home.css`, `profile.css`, `repo_list.css`, `auth.css`) and local images/video.
+## How to Run the Project
 
-## How to Run Locally
+1. Install Django:
 ```bash
 pip install django
+```
+
+2. Run migrations:
+```bash
 python3 manage.py migrate
+```
+
+3. Start the development server:
+```bash
 python3 manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+4. Open `http://127.0.0.1:8000/` in the browser.
 
-### Demo Login
-- **Usernames:** `avni`, `octo-labs`, `pixelforge`
+## Demo Login Details
+- **Username:** `avni` (or `octo-labs`, `pixelforge`)
 - **Password:** `demo12345`
 
-### Running Tests
+## Running Tests
 ```bash
 python3 manage.py test
 ```
