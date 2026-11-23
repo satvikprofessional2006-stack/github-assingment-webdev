@@ -28,13 +28,12 @@ GitClone is a Django web application that recreates the GitHub user interface, i
 ```bash
 pip install django
 python3 manage.py migrate
-python3 manage.py loaddata sample_data
 python3 manage.py runserver
 ```
 
 Open `http://127.0.0.1:8000/` in your browser.
 
-### Demo Login (from `sample_data.json`)
+### Demo Login
 - **Usernames:** `avni`, `octo-labs`, `pixelforge`
 - **Password:** `demo12345`
 
