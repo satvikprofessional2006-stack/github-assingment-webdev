@@ -1,6 +1,6 @@
 # GitHub Clone - Django Web Development Assignment
 
-This is my web development project built using Python and Django. I recreated the GitHub user interface, including the landing page, user profile page, repositories list page, and login/signup pages.
+This is our web development project built using Python and Django. We recreated the GitHub user interface, including the landing page, user profile page, repositories list page, and login/signup pages.
 
 ## Tech Stack
 - Python and Django
