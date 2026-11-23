@@ -1,4 +1,3 @@
-/* home.css — Homepage Styles (Hero, Walkthrough Video, Bento Grid & Mosaic) */
 .frame {
   max-width: 1280px;
   margin: 0 auto;
@@ -6,7 +5,6 @@
   border-right: 1px solid var(--border-subtle);
 }
 
-/* Hero */
 .hero {
   text-align: center;
   padding: 64px 24px 0;
@@ -27,6 +25,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   box-shadow: 0 1px 2px rgba(31, 35, 40, .04);
+  cursor: pointer;
 }
 
 .pill:hover {
@@ -117,7 +116,6 @@
   font-weight: 600;
 }
 
-/* Peeking Mascot & Rainbow Dividers */
 .mascot-peek {
   width: 86px;
   height: 52px;
@@ -202,7 +200,6 @@
   background: #1a7f37;
 }
 
-/* Product Walkthrough Video Showcase */
 .showcase {
   background: var(--canvas);
   border-bottom: 1px solid var(--border-subtle);
@@ -271,6 +268,11 @@
   cursor: pointer;
 }
 
+.walkthrough-tabs .wt-tab:hover {
+  background: #dfe5ec;
+  color: var(--fg);
+}
+
 .walkthrough-tabs .wt-tab.active {
   background: #dfe5ec;
   color: var(--fg);
@@ -289,9 +291,14 @@
   align-items: center;
   justify-content: center;
   font-size: 14px;
+  cursor: pointer;
 }
 
-/* Activity Ticker */
+.walkthrough-tabs .replay-btn:hover {
+  background: var(--subtle);
+  color: var(--fg);
+}
+
 .activity {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -344,7 +351,6 @@
   text-overflow: ellipsis;
 }
 
-/* Bento Feature Grid */
 .band-title {
   text-align: center;
   font-size: 36px;
@@ -486,7 +492,6 @@
   height: auto;
 }
 
-/* MonaDivider 25x8 Pixel Band */
 .mona-divider {
   position: relative;
   overflow: hidden;
@@ -577,7 +582,6 @@
   box-shadow: inset 0 -18px 0 #f4b8b0;
 }
 
-/* Quote & Stats */
 .build-on {
   padding: 56px 48px;
   border-bottom: 1px solid var(--border-subtle);
@@ -667,6 +671,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+}
+
+.pager-arrow:hover {
+  background: var(--subtle);
 }
 
 .pager-dots {
@@ -719,7 +728,6 @@
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Logo Strip & Customer Stories */
 .logo-strip {
   display: flex;
   justify-content: space-between;
@@ -844,6 +852,7 @@
   flex-direction: column;
   justify-content: space-between;
   min-height: 280px;
+  cursor: pointer;
 }
 
 .stories .story-cell:last-child {
@@ -930,7 +939,6 @@
   display: inline-flex;
 }
 
-/* Featured Repositories Checkerboard (MonaFooterGrid) */
 .featured-header {
   display: flex;
   justify-content: flex-end;
@@ -997,7 +1005,7 @@
   background: url("../images/tile-gradient-1.webp") center/cover no-repeat;
 }
 
-.checker-cell.hover-grad2:hover, .checker-cell.is-lit {
+.checker-cell.hover-grad2:hover {
   background: url("../images/tile-gradient-2.webp") center/cover no-repeat;
 }
 
@@ -1058,7 +1066,6 @@
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Split CTA */
 .cta-split {
   display: grid;
   grid-template-columns: 1fr 1fr;

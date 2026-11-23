@@ -1,37 +1,44 @@
-# GitClone: Developer Portfolio / Repository UI (Django)
+# GitClone: Developer Portfolio & Repository UI (Django)
 
-**Student:** _name / roll no. / section_
+## Overview
+GitClone is a Django web application that recreates the GitHub user interface, including the landing page, developer profile page, repository listing with search and filters, user authentication, and Django Admin management.
 
-## Objective
-A Django website that recreates the look of GitHub using only course topics: apps, views, URLs, templates, models and ORM, CRUD, forms, authentication, static files, admin, a small REST API and Chart.js. It uses its own name and logo and is not affiliated with GitHub.
+## Technologies Used
+- **Backend:** Python, Django
+- **Database:** SQLite (`db.sqlite3`)
+- **Frontend:** HTML5 (Django Templates), CSS3
 
-## Syllabus mapping
-| Week | Topic | Where it is used |
-|---|---|---|
-| 2-3 | Project structure, apps, views, URLs | `github_clone/`, `website/views.py`, `website/urls.py` |
-| 4 | Templates | `website/templates/website/` (`base.html` + child pages) |
-| 5 | Models and ORM | `website/models.py` (`Repository`), `.filter()`, `.order_by()` |
-| 6 | CRUD | `repo_create`, `repo_detail`, `repo_update`, `repo_delete` |
-| 7 | Forms and validation | `website/forms.py` (`SignUpForm`, `RepositoryForm`) |
-| 8 | Authentication | `signup_view`, `login_view`, `logout_view`, `@login_required` |
-| 9 | Static files | `website/static/website/css/style.css`, `js/main.js` |
-| 10 | Admin | `website/admin.py` (list_display, list_filter, search_fields) |
-| 11 | REST API | `GET/POST /api/repos/`, `DELETE /api/repos/<id>/` |
-| 12 | API integration | Home page fetches `/api/repos/` with JavaScript |
-| 14 | Charts | Chart.js bar chart on the profile page |
+## Main Features
+- **Home Page (`/`):** Landing page displaying recent repository updates and featured repositories from the database.
+- **Developer Profile (`/user/<username>/`):** Shows the user's profile sidebar, popular repositories, contribution grid, and recent activity.
+- **Repositories Page (`/repositories/`):** Lists repositories with search by name (`q`), filter by programming language (`language`), and sorting (`updated`, `name`, `stars`).
+- **Authentication (`/signup/`, `/login/`, `/logout/`):** User registration using `SignUpForm` (with duplicate-email validation), login using Django's `AuthenticationForm`, and logout.
+- **Admin Panel (`/admin/`):** Customized Django Admin interface to add, edit, filter, and delete `Repository` records.
 
-## Pages
-`/` Home · `/repositories/` · `/repo/<id>/` · `/user/<username>/` · `/new/` · `/repo/<id>/edit/` · `/repo/<id>/delete/` · `/login/` · `/signup/` · `/about/` · `/contact/` · `/help/` · `/admin/`
+## Project Structure
+- `github_clone/` — Main Django project configuration (`settings.py`, `urls.py`).
+- `website/models.py` — `Repository` model linked to Django's built-in `User` model.
+- `website/views.py` — View functions for the 5 pages and logout action.
+- `website/forms.py` — `SignUpForm` extending `UserCreationForm`.
+- `website/admin.py` — Admin configuration for `Repository`.
+- `website/templates/website/` — `base.html` and the 5 page templates (`home.html`, `profile.html`, `repo_list.html`, `login.html`, `signup.html`).
+- `website/static/website/` — CSS files (`style.css`, `home.css`, `profile.css`, `repo_list.css`, `auth.css`) and local images/video.
 
-## Run
+## How to Run Locally
 ```bash
 pip install django
 python3 manage.py migrate
-python3 manage.py loaddata sample_data      # optional demo users and repositories
+python3 manage.py loaddata sample_data
 python3 manage.py runserver
 ```
-Demo logins (with sample data): `avni`, `octo-labs`, `pixelforge`, password `demo12345`.
-Admin: `python3 manage.py createsuperuser`.
 
-## Known limitations
-Parts of GitHub that need git itself (real file contents, commits, issues, pull requests) are left out. The file list on a repository page is sample data. The API uses plain `JsonResponse` and is CSRF-exempt for simplicity.
+Open `http://127.0.0.1:8000/` in your browser.
+
+### Demo Login (from `sample_data.json`)
+- **Usernames:** `avni`, `octo-labs`, `pixelforge`
+- **Password:** `demo12345`
+
+### Running Tests
+```bash
+python3 manage.py test
+```

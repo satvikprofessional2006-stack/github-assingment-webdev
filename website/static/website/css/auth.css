@@ -1,4 +1,3 @@
-/* auth.css — Login, Sign Up & Repository Create/Edit Forms */
 .auth-page {
   width: 100%;
   max-width: 340px;
@@ -19,11 +18,9 @@
   margin-bottom: 16px;
 }
 
-.auth-box.wide {
-  max-width: 100%;
-}
-
-.auth-box input, .auth-box textarea, .auth-box select {
+.auth-box input,
+.auth-box textarea,
+.auth-box select {
   width: 100%;
   background: var(--canvas);
 }
@@ -37,7 +34,8 @@
   margin-bottom: 8px;
 }
 
-.auth-box .helptext, .auth-box ul {
+.auth-box .helptext,
+.auth-box ul {
   font-size: 12px;
   color: var(--muted);
 }
@@ -63,4 +61,3 @@
 .auth-back {
   text-align: center;
 }
-
