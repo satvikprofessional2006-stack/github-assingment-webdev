@@ -28,7 +28,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'github_clone.urls'
+ROOT_URLCONF = 'my_website.urls'
 
 TEMPLATES = [
     {
@@ -45,7 +45,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'github_clone.wsgi.application'
+WSGI_APPLICATION = 'my_website.wsgi.application'
 
 DATABASES = {
     'default': {

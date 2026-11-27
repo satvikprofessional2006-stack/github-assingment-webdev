@@ -1,7 +1,7 @@
 {% extends "website/base.html" %}
 {% load static %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'website/css/home.css' %}?v=5">{% endblock %}
+<link rel="stylesheet" href="{% static 'website/css/home.css' %}?v=6">{% endblock %}
 {% block content %}
 <div class="frame">
   <section class="hero">
@@ -37,12 +37,12 @@
         playsinline></video>
     </div>
   </div>
-  <div class="walkthrough-tabs" aria-hidden="true">
-    <button type="button" class="wt-tab">Review changes</button>
+  <div class="walkthrough-tabs">
+    <button type="button" class="wt-tab active">Review changes</button>
     <button type="button" class="wt-tab">Direct the fix</button>
     <button type="button" class="wt-tab">Check the results</button>
     <button type="button" class="wt-tab">Approve and merge</button>
-    <button type="button" class="wt-tab active">See it shipped</button>
+    <button type="button" class="wt-tab">See it shipped</button>
     <button type="button" class="replay-btn" aria-label="Replay walkthrough">&#8635;</button>
   </div>
 </section>
