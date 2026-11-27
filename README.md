@@ -165,19 +165,17 @@ python3 manage.py test
 
 ## Screenshots
 
-> *Tip: Place your screenshots inside `website/static/website/images/` and verify the file paths below.*
-
-1. **Home Page**
+1. **Home Page (Hero & Walkthrough Section)**
    ![Home Page](website/static/website/images/screenshot-home.png)
 
-2. **Repositories Page with Search & Filters**
+2. **Repositories Page (Search & Filters)**
    ![Repositories](website/static/website/images/screenshot-repos.png)
 
-3. **User Profile & Contribution Graph**
+3. **User Profile Page (Popular Repositories & Contribution Graph)**
    ![User Profile](website/static/website/images/screenshot-profile.png)
 
-4. **Sign In Page**
-   ![Login Page](website/static/website/images/screenshot-login.png)
+4. **Sign Up / Account Creation Page**
+   ![Sign Up Page](website/static/website/images/screenshot-signup.png)
 
 ---
 
