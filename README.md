@@ -2,12 +2,12 @@
 
 **Student Details:**
 
-| S.No. | Student Name | Roll Number | 
-| :---: | :--- | :---: | :---: |
-| 1 | Satvik Kesarwani | 2502140110 | 
-| 2 | Avni Bhambani | 2502140017 | 
-| 3 | Sanjhal Jain | 2502140108 | 
-| 4 | Vani Yadav | 2502140090 | 
+| S.No. | Student Name | Roll Number |
+| :---: | :--- | :---: |
+| 1 | Satvik Kesarwani | 2502140110 |
+| 2 | Avni Bhambani | 2502140017 |
+| 3 | Sanjhal Jain | 2502140108 |
+| 4 | Vani Yadav | 2502140090 |
 | 5 | Abhishek Dubey | 2502140006 |
 
 ---

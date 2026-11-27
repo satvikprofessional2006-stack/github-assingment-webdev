@@ -6,7 +6,7 @@ SECRET_KEY = 'django-insecure-$)a0&sx1u)z_r%(zu=i3_u2$c!q+w9)osj+e8%3(l74#%2zgeg
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
     'django.contrib.admin',

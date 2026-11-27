@@ -65,13 +65,24 @@ def profile(request, username):
     return render(request, 'website/profile.html', context)
 
 
-def repo_list(request):
-    if request.user.is_authenticated:
+def repo_list(request, username=None):
+    if not username:
+        username = request.GET.get('user')
+
+    if username:
+        owner = get_object_or_404(User, username=username)
+        user_repos = Repository.objects.filter(owner=owner)
+    elif request.user.is_authenticated:
         owner = request.user
+        user_repos = Repository.objects.filter(owner=owner)
     else:
         owner = User.objects.filter(username='avni').first()
+        if owner:
+            user_repos = Repository.objects.filter(owner=owner)
+        else:
+            user_repos = Repository.objects.all()
 
-    repos = Repository.objects.all().order_by('-updated_at')
+    repos = user_repos.order_by('-updated_at')
     query = request.GET.get('q', '')
     language = request.GET.get('language', '')
     sort = request.GET.get('sort', 'updated')
@@ -88,7 +99,7 @@ def repo_list(request):
     context = {
         'owner': owner,
         'repos': repos,
-        'total_count': Repository.objects.count(),
+        'total_count': user_repos.count(),
         'query': query,
         'language': language,
         'sort': sort,

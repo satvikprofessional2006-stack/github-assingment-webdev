@@ -46,6 +46,16 @@ class WebsiteTests(TestCase):
         self.assertEqual(filtered.status_code, 200)
         self.assertEqual(len(filtered.context['repos']), 1)
 
+    def test_user_specific_repo_list(self):
+        user2 = User.objects.create_user(username='satvik', password='pass12345')
+        Repository.objects.create(owner=user2, name='satvik-repo', language='Python')
+
+        response = self.client.get(reverse('user_repo_list', args=['satvik']))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['repos']), 1)
+        self.assertEqual(response.context['total_count'], 1)
+        self.assertEqual(response.context['owner'], user2)
+
     def test_signup_creates_user(self):
         response = self.client.post(reverse('signup'), {
             'first_name': 'Rahul Sharma',
